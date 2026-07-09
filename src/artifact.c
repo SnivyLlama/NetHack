@@ -720,6 +720,7 @@ set_artifact_intrinsic(
 {
     long *mask = 0;
     const struct artifact *art, *oart = get_artifact(otmp);
+    boolean was_hallu;
     struct obj *obj;
     uchar dtyp;
     long spfx;
@@ -875,6 +876,15 @@ set_artifact_intrinsic(
             EProtection |= wp_mask;
         else
             EProtection &= ~wp_mask;
+    }
+    if (spfx & SPFX_HALLU) {
+        was_hallu = Hallucination;
+        if (on)
+            EHallucination |= wp_mask;
+        else
+            EHallucination &= ~wp_mask;
+        if (was_hallu != Hallucination)
+            hallu_change();
     }
 
     if (wp_mask == W_ART && !on && oart->inv_prop) {
@@ -1045,6 +1055,7 @@ spec_applies(const struct artifact *weap, struct monst *mtmp)
             return !(yours ? Shock_resistance : resists_elec(mtmp));
         case AD_MAGM:
         case AD_STUN:
+        case AD_CONF:
             return !(yours ? Antimagic : (rn2(100) < ptr->mr));
         case AD_DRST:
             return !(yours ? Poison_resistance : resists_poison(mtmp));
@@ -1537,6 +1548,25 @@ artifact_hit(
     if (attacks(AD_STUN, otmp) && dieroll <= MB_MAX_DIEROLL) {
         /* Magicbane's special attacks (possibly modifies hittee[]) */
         return Mb_hit(magr, mdef, otmp, dmgptr, dieroll, vis, hittee);
+    }
+
+    if (attacks(AD_CONF, otmp)) {
+        if (youdefend)
+            You("see visions of the time knife!");
+        else if (realizes_damage) {
+            if (gs.spec_dbon_applies)
+                pline("The time knife%s confuses %s!",
+                    mdef->mconf ? " further" : "", hittee);
+            else
+                pline("The time knife hits %s.", hittee);
+        }
+        if (youdefend)
+            make_confused((HConfusion & TIMEOUT) + d(2, 6), FALSE);
+        else if (mdef->mconf)
+            mdef->mstun = 1;
+        else
+            mdef->mconf = 1;
+        return realizes_damage;
     }
 
     if (!gs.spec_dbon_applies) {

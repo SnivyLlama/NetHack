@@ -3313,6 +3313,14 @@
             | M1_OVIPAROUS | M1_CARNIVORE,
         M2_STRONG | M2_HOSTILE, 0,
         7, CLR_BROWN, CROCODILE),
+    MON(NAM("frog"), S_LIZARD,
+        LVL(8, 17, 3, 0, 0), (G_GENO | 1),
+        A(ATTK(AT_BITE, AD_PHYS, 2, 6), ATTK(AT_BITE, AD_PHYS, 2, 4),
+          NO_ATTK, NO_ATTK, NO_ATTK, NO_ATTK),
+        SIZ(WT_HUMAN, 400, MS_BELLOW, MZ_MEDIUM), 0, 0,
+        M1_SWIM | M1_AMPHIBIOUS | M1_ANIMAL | M1_OVIPAROUS | M1_NOHANDS | M1_CARNIVORE,
+        M2_WANDER | M2_HOSTILE, 0,
+        9, CLR_GREEN, FROG),
     MON(NAM("salamander"), S_LIZARD,
         LVL(8, 12, -1, 0, -9), (G_HELL | 1),
         A(ATTK(AT_WEAP, AD_PHYS, 2, 8), ATTK(AT_TUCH, AD_FIRE, 1, 6),
@@ -3367,6 +3375,15 @@
         M2_NOPOLY | M2_HUMAN | M2_STRONG | M2_COLLECT,
         M3_INFRAVISIBLE,
         12, HI_DOMESTIC, CAVE_DWELLER),
+    MON(NAM("cockroach"), S_HUMAN,
+        LVL(10, 12, 10, 0, 1), G_NOGEN,
+        A(ATTK(AT_WEAP, AD_PHYS, 1, 6),
+          NO_ATTK, NO_ATTK, NO_ATTK, NO_ATTK, NO_ATTK),
+        SIZ(WT_HUMAN, 400, MS_HUMANOID, MZ_HUMAN), 0, 0,
+        M1_HUMANOID | M1_OMNIVORE,
+        M2_NOPOLY | M2_HUMAN | M2_STRONG | M2_COLLECT,
+        M3_INFRAVISIBLE,
+        12, HI_DOMESTIC, COCKROACH),
     MON(NAM("healer"), S_HUMAN,
         LVL(10, 12, 10, 1, 0), G_NOGEN,
         A(ATTK(AT_WEAP, AD_PHYS, 1, 6),
@@ -3488,6 +3505,16 @@
         M2_NOPOLY | M2_HUMAN | M2_PNAME | M2_PEACEFUL | M2_STRONG | M2_MALE
             | M2_COLLECT | M2_MAGIC, M3_CLOSE | M3_INFRAVISIBLE,
         24, HI_LORD, SHAMAN_KARNOV),
+    MON(NAM("Good Janet"), S_HUMAN, // may as well be human..
+        LVL(20, 18, 0, 90, 20), (G_NOGEN | G_UNIQ),
+        A(ATTK(AT_WEAP, AD_PHYS, 4, 10), ATTK(AT_WEAP, AD_PHYS, 4, 9),
+          NO_ATTK, NO_ATTK, NO_ATTK, NO_ATTK),
+        SIZ(WT_HUMAN, 400, MS_LEADER, MZ_HUMAN), 0, 0,
+        M1_HUMANOID | M1_TPORT | M1_TPORT_CNTRL,
+        M2_NOPOLY | M2_PNAME | M2_PEACEFUL | M2_STRONG | M2_FEMALE
+            | M2_MAGIC,
+        M3_CLOSE,
+        27, HI_LORD, GOOD_JANET),
 #if 0 /* OBSOLETE -- leaders for 3.1.x/3.2.x elf quest when elf was a role */
     /* Two for elves - one of each sex.
      */
@@ -3635,6 +3662,18 @@
             | M2_HOSTILE | M2_NASTY | M2_COLLECT | M2_MAGIC,
         M3_WANTSARTI | M3_WAITFORU | M3_INFRAVISIBLE,
         22, HI_LORD, THOTH_AMON),
+    MON(NAM("Trevor"), S_DEMON,
+        LVL(16, 12, 0, 90, -30), (G_NOCORPSE | G_NOGEN | G_UNIQ),
+        A(ATTK(AT_WEAP, AD_PHYS, 6, 6), ATTK(AT_WEAP, AD_PHYS, 6, 4),
+          ATTK(AT_KICK, AD_PHYS, 6, 2), ATTK(AT_CLAW, AD_SAMU, 1, 4),
+          NO_ATTK, NO_ATTK),
+        SIZ(WT_HUMAN, 400, MS_NEMESIS, MZ_HUMAN),
+        MR_FIRE | MR_ELEC | MR_POISON | MR_STONE, 0,
+        M1_HUMANOID | M1_SEE_INVIS | M1_POIS,
+        M2_NOPOLY | M2_DEMON | M2_PNAME | M2_LORD | M2_MALE | M2_STALK
+            | M2_HOSTILE | M2_STRONG | M2_NASTY | M2_COLLECT,
+        M3_WANTSARTI | M3_WAITFORU,
+        23, CLR_RED, TREVOR),
     /* Multi-headed, possessing the breath attacks of all the other dragons
      * (selected at random when attacking).  Despite being a superset of
      * gold dragon, does not emit light.  Also does not fly.
@@ -3891,6 +3930,14 @@
                                        | M2_STRONG | M2_COLLECT | M2_MAGIC,
         M3_INFRAVISIBLE,
         8, HI_DOMESTIC, GUIDE),
+    MON(NAM("Janet Baby"), S_HUMAN, // may as well..
+        LVL(5, 12, 9, 90, 0), G_NOGEN,
+        A(ATTK(AT_WEAP, AD_PHYS, 1, 10), ATTK(AT_WEAP, AD_PHYS, 1, 4),
+          NO_ATTK, NO_ATTK, NO_ATTK, NO_ATTK),
+        SIZ(WT_HUMAN, 400, MS_GUARDIAN, MZ_HUMAN), 0, 0,
+        M1_HUMANOID, M2_NOPOLY | M2_PEACEFUL | M2_STRONG,
+        0,
+        7, HI_DOMESTIC, JANET_BABY),
     /* warriors used to be chaotic but have been changed to lawful because
        grow_up() promotes them to valkyrie; for a valkyrie hero, they might
        be changed to neutral at game start; see the valkyrie comment above */

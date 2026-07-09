@@ -426,6 +426,7 @@ look_at_monster(
 {
     char *name, monnambuf[BUFSZ], healthbuf[BUFSZ];
     boolean accurate = !Hallucination;
+    boolean pet_accurate = !Pet_hallucination;
 
     name = (mtmp->data == &mons[PM_COYOTE] && accurate)
               ? coyotename(mtmp, monnambuf)
@@ -435,9 +436,9 @@ look_at_monster(
                 ? ((mtmp->isshk && accurate) ? "tail of " : "tail of a ")
                 : "",
             accurate ? monhealthdescr(mtmp, TRUE, healthbuf) : "",
-            (mtmp->mtame && accurate)
+            (mtmp->mtame && pet_accurate)
                 ? "tame "
-                : (mtmp->mpeaceful && accurate)
+                : (mtmp->mpeaceful && pet_accurate)
                     ? "peaceful "
                     : "",
             name);

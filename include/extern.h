@@ -2544,6 +2544,7 @@ extern const char *udeadinside(void);
 
 extern void set_itimeout(long *, long) NONNULLARG1;
 extern void incr_itimeout(long *, int) NONNULLARG1;
+extern void hallu_change(void);
 extern void make_confused(long, boolean);
 extern void make_stunned(long, boolean);
 extern void make_sick(long, const char *, boolean, int) NO_NNARGS;

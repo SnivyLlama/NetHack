@@ -596,7 +596,7 @@ display_monster(
          * If both are being highlighted in the same way, it doesn't
          * matter, but if not, showing them as pets is preferrable.
          */
-        if (mon->mtame && !Hallucination) {
+        if (mon->mtame && !Pet_hallucination) {
             if (worm_tail)
                 num = petnum_to_glyph(PM_LONG_WORM_TAIL, mgendercode);
             else

@@ -73,6 +73,12 @@ static const struct trobj Cave_man[] = {
     { LEATHER_ARMOR, 0, ARMOR_CLASS, 1, 1, UNDEF_BLESS },
     { 0, 0, 0, 0, 0, 0 }
 };
+static const struct trobj Cockroach[] = {
+    { RUBBER_HOSE, 3, WEAPON_CLASS, 1, 1, UNDEF_BLESS },
+    { POT_BOOZE, 0, POTION_CLASS, 4, 4, 1 },
+    { T_SHIRT, 1, ARMOR_CLASS, 1, 1, UNDEF_BLESS },
+    { 0, 0, 0, 0, 0, 0 }
+};
 static const struct trobj Healer[] = {
     { SCALPEL, 0, WEAPON_CLASS, 1, 1, UNDEF_BLESS },
     { LEATHER_GLOVES, 1, ARMOR_CLASS, 1, 1, UNDEF_BLESS },
@@ -301,7 +307,7 @@ static const struct def_skill Skill_B[] = {
     { P_BARE_HANDED_COMBAT, P_MASTER },
     { P_NONE, 0 }
 };
-static const struct def_skill Skill_C[] = {
+static const struct def_skill Skill_Cav[] = {
     { P_DAGGER, P_BASIC },
     { P_KNIFE, P_SKILLED },
     { P_AXE, P_SKILLED },
@@ -322,6 +328,30 @@ static const struct def_skill Skill_C[] = {
     { P_BOOMERANG, P_EXPERT },
     { P_UNICORN_HORN, P_BASIC },
     { P_BARE_HANDED_COMBAT, P_MASTER },
+    { P_NONE, 0 }
+};
+static const struct def_skill Skill_Coc[] = {
+    { P_DAGGER, P_EXPERT },
+    { P_KNIFE, P_EXPERT },
+    { P_SABER, P_BASIC },
+    { P_CLUB, P_BASIC },
+    { P_MACE, P_SKILLED },
+    { P_MORNING_STAR, P_BASIC },
+    { P_FLAIL, P_BASIC },
+    { P_HAMMER, P_BASIC },
+    { P_TRIDENT, P_BASIC },
+    { P_SLING, P_BASIC },
+    { P_DART, P_SKILLED },
+    { P_BOOMERANG, P_BASIC },
+    { P_WHIP, P_EXPERT },
+    { P_UNICORN_HORN, P_SKILLED },
+    { P_ATTACK_SPELL, P_BASIC },
+    { P_HEALING_SPELL, P_SKILLED },
+    { P_DIVINATION_SPELL, P_BASIC },
+    { P_ENCHANTMENT_SPELL, P_SKILLED },
+    { P_CLERIC_SPELL, P_BASIC },
+    { P_ESCAPE_SPELL, P_EXPERT },
+    { P_BARE_HANDED_COMBAT, P_BASIC },
     { P_NONE, 0 }
 };
 static const struct def_skill Skill_H[] = {
@@ -675,6 +705,9 @@ u_init_role(void)
         break;
     case PM_CAVE_DWELLER:
         ini_inv(Cave_man);
+        break;
+    case PM_COCKROACH:
+        ini_inv(Cockroach);
         break;
     case PM_HEALER:
         u.umoney0 = rn1(1000, 1001);
@@ -1049,7 +1082,10 @@ skills_for_role(void)
         skills = Skill_B;
         break;
     case PM_CAVE_DWELLER:
-        skills = Skill_C;
+        skills = Skill_Cav;
+        break;
+    case PM_COCKROACH:
+        skills = Skill_Coc;
         break;
     case PM_HEALER:
         skills = Skill_H;

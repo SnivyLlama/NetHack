@@ -873,6 +873,182 @@ enter %H.]],
 How goes your quest to recover the Amulet for %d?"]],
       },
    },
+   Roa = {
+      assignquest = {
+         synopsis = "[\"Good luck!\"]",
+         output = "text",
+         text = [["Hello! I'm Janet! %d deems you ready for this quest.
+
+In your past life, by which I mean your second life or your first afterlife (of many), %d used to
+work with a demon named %n who would help torture you and all of Team Cockroach. However, now that
+%d is on the lawful side, Shawn has directed him to come after us, invading the Judge's office and stealing
+the Doorman's Key so %d could not directly show up to help you in the dungeons.
+
+Your mission is to retrieve the key from %n. I wish you the best of luck.]],
+      },
+      badalign = {
+         synopsis = "[\"Goodbye!\"]",
+         output = "text",
+         text = [["Hello! I'm Janet! As much as I would like to offer you this quest, %d
+says that this should not be handed off to someone who is willing to save humanity.
+
+"Thus, you shall get on the train back to the dungeons and show %d that you can save humanity!]],
+      },
+      badlevel = {
+         synopsis = "[\"Goodbye!\"]",
+         output = "text",
+         text = [["Hello! I'm Janet! As much as I would like to offer you this quest, %d
+says that this should not be handed off to someone who may unknowingly ruin your ultimate quest.
+
+"Thus, you shall get on the train back to the dungeons and show %d that you can save humanity!]],
+      },
+      discourage = {
+         "\"%d is a coward! Sending a human to fight the gods of the afterlife!\"",
+         "\"When you come to the Bad Place, we shall wear %d suits to torture you!\"",
+         "\"Come on little cockroach, give the act up already!\"",
+         "\"Every human on the face of the Earth is bad. This quest of yours changes nothing!\"",
+         "\"Humans being able to become good? What a fucking joke.\"",
+      },
+      encourage = {
+         "\"Hello! I'm Janet!\"",
+      },
+      firsttime = {
+         synopsis = "[You return to \"%H\", but something is wrong here.]",
+         output = "text",
+         text = [[You enter a place that Michael described to you just before your journey for
+the Amulet of Yendor. This place is none other than %H. However, you have been told that this
+place has been abandoned. Strangely, you notice many people who seem to behave like Janet.
+
+You decide that you have to find %l and figure out what is going on.]],
+      },
+      goal_first = {
+         text = "You enter the HQ. You have to hunt down %n."
+      },
+      goal_next = {
+         text = "You realize %n isn't going to fight himself.",
+      },
+      gotit = {
+         synopsis = "[%oC is strange isn't it?]",
+         output = "text",
+         text = [[As you pick up %o, you realize that this key doesn't look too different from any other key.
+
+But then you notice the frog keychain, and instantly remember Michael telling you about the Doorman who loved
+frogs just before he cast you into the dungeons. You realize that this key is an extremely important item, second only
+to the Amulet of Yendor that can redeem humanity.]],
+      },
+      guardtalk_after = {
+         "\"Hello!\""
+      },
+      guardtalk_before = {
+         "\"Hello!\""
+      },
+      hasamulet = {
+         synopsis = "[\"Hello! I'm Janet!\" (slightly happier)]",
+         output = "text",
+         text = [["Hello! I'm Janet! It seems you finally have what you have set your sights on.
+
+"In retrospect, I could have wished you an Amulet of Yendor realistic enough to fool the Judge. I don't know why you
+never asked me?
+
+"Regardless, you have the amulet now. You must go up and venture into the forgotten pockets of IHOP, or as these dungeon
+denizens call it, the Elemental Planes. From there, you will venture into the Astral Plane, where you will find a high
+altar to %d. There, you shall get the closest you can to Michael, and prove that humanity is redeemable.
+
+"I believe in you! This is what Team Cockroach is all about!"
+
+Even though Janet is supposedly just a robot, you could almost swear that Janet had a look of hope on her face...]],
+      },
+      killed_nemesis = {
+         text = [[%nC sinks to the ground, her heads flailing about.
+As she dies, a cloud of noxious fumes billows about her.]],
+      },
+      leader_first = {
+         synopsis = "[\"Hello! I'm Janet! Please help us!\"]",
+         output = "text",
+         text = [["Hello! I'm Janet! Sorry, I just went through another reboot.
+
+"You must be wondering what you are doing here, %p. %d has informed me that Shawn and his
+little gang have stolen the Doorman's Key from us. His buddy, %n, taunts us with the key in %d's former headquarters.
+That is why we have not been able to appear in the Dungeons of Doom and help you directly. %d is still in the Judge's
+office, buying me enough time to stay here and inform you.
+
+"Let me perform a body scan and determine if you are ready for this task."]],
+      },
+      leader_last = {
+         synopsis = "[\"Goodbye! For the last time!\"]",
+         output = "text",
+         text = [["Hello! I'm Janet! Unfortunately, no matter how ethical you claim to be,
+I have determined that this is something you have not taken seriously in the slightest.
+
+"It is truly shameful that me and %d could trust you with saving humanity. Never return to this neighborhood again, we
+shall find a different means of saving you pathetic humans."]],
+      },
+      leader_next = {
+         text = "\"Hello! I'm Janet!\"",
+      },
+      leader_other = {
+         text = "\"Hello! I'm Janet!\"",
+      },
+      locate_first = {
+         synopsis = "[You are suprised that this is even in the Bad Place.]",
+         output = "text",
+         text = [[Expecting the worst, you enter the %i. However, upon entering this place, you notice that this place may
+be the most tame area in the Bad Place. Something is definitely off about this place though.]],
+      },
+      locate_next = {
+         text = "You enter %i again.",
+      },
+      nemesis_first = {
+         synopsis = "[%nC taunts you.]",
+         output = "text",
+         text = [["Interesting, I didn't think that %d had the balls to send you after me.
+
+"Even if you could kill me, I would be very interested to see how the Judge would redeem you after %d
+has interfered this much in the experiment!
+
+"Do your worst!"]],
+      },
+      nemesis_next = {
+         text = [["Want to have some more fun?"]]
+      },
+      nemesis_other = {
+         text = "\"You are getting annoying, %c. Prepare to die.\"",
+      },
+      nemesis_wantsit = {
+         text = "\"Just because you have %o doesn't mean you shall be redeemed!\"",
+      },
+      nexttime = {
+         text = "Once again, you arrive back at %H.",
+      },
+      offeredit = {
+         synopsis = "[\"Goodbye!\" (slightly happier)]",
+         output = "text",
+         text = [["Hello! I'm Janet! Even though you have the key now, %d has just informed me that
+it would be best if you kept the key, not only for the benefit of your survival, but because the Judge
+has finally agreed to let the experiment continue on as normal so long as Michael doesn't physically interefere.
+
+"Good luck!"
+
+Even though Janet is supposedly just a robot, you could almost swear that Janet had a look of hope on her face...]],
+      },
+      offeredit2 = {
+         synopsis = "[\"Goodbye!\" (slightly happier)]",
+         output = "text",
+         text = [["Hello! I'm Janet! Even though you have the key now, %d has just informed me that
+it would be best if you kept the key, not only for the benefit of your survival, but because the Judge
+has finally agreed to let the experiment continue on as normal so long as Michael doesn't physically interefere.
+
+"Good luck!"
+
+Even though Janet is supposedly just a robot, you could almost swear that Janet had a look of hope on her face...]],
+      },
+      othertime = {
+         text = [[You return as humanity's last hope.]],
+      },
+      posthanks = {
+         text = [["Hello! I'm Janet!"]],
+      },
+   },
    Hea = {
       assignquest = {
          synopsis = "[Travel to %i on your way to recover %o from %n.]",

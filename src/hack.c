@@ -1719,7 +1719,7 @@ notice_mon(struct monst *mtmp)
             set_msg_xy(mtmp->mx, mtmp->my);
             You("%s %s.", canseemon(mtmp) ? "see" : "notice",
                 x_monnam(mtmp,
-                     (mtmp->mtame && !Hallucination) ? ARTICLE_YOUR
+                     (mtmp->mtame && !Pet_hallucination) ? ARTICLE_YOUR
                      : (!has_mgivenname(mtmp)
                         && !type_is_pname(mtmp->data)) ? ARTICLE_A
                      : ARTICLE_NONE,
@@ -1937,7 +1937,7 @@ domove_bump_mon(struct monst *mtmp, int glyph)
         if (M_AP_TYPE(mtmp) && !Protection_from_shape_changers
             && !sensemon(mtmp))
             stumble_onto_mimic(mtmp);
-        else if (mtmp->mpeaceful && !Hallucination)
+        else if (mtmp->mpeaceful && !Pet_hallucination)
             /* m_monnam(): "dog" or "Fido", no "invisible dog" or "it" */
             pline("Pardon me, %s.", m_monnam(mtmp));
         else
@@ -4116,7 +4116,7 @@ monster_nearby(void)
             if ((mtmp = m_at(x, y)) != 0
                 && M_AP_TYPE(mtmp) != M_AP_FURNITURE
                 && M_AP_TYPE(mtmp) != M_AP_OBJECT
-                && (Hallucination
+                && (Pet_hallucination
                     || (!mtmp->mpeaceful && !noattacks(mtmp->data)))
                 && (!is_hider(mtmp->data) || !mtmp->mundetected)
                 && !helpless(mtmp)

@@ -43,6 +43,7 @@ static const char *const artifact_names[] = {
 #define     FIRE(a,b)   {0,AD_FIRE,a,b}
 #define     ELEC(a,b)   {0,AD_ELEC,a,b}         /* electrical shock */
 #define     STUN(a,b)   {0,AD_STUN,a,b}         /* magical attack */
+#define     CONF(a,b)   {0,AD_CONF,a,b}
 #define     POIS(a,b)   {0,AD_DRST,a,b}         /* poison */
 /* clang-format on */
 
@@ -114,6 +115,10 @@ static NEARDATA struct artifact artilist[] = {
     A("Cleaver", BATTLE_AXE, SPFX_RESTR, 0, 0, PHYS(3, 6), NO_DFNS, NO_CARY,
       0, A_NEUTRAL, PM_BARBARIAN, NON_PM,
       0, 8, 1500L, NO_COLOR, CLEAVER),
+
+    A("The Interdimensional Time-Knife", KNIFE, (SPFX_RESTR | SPFX_ATTK | SPFX_XRAY | SPFX_HALLU),
+      0, 0, CONF(5, 24), NO_DFNS, NO_CARY, 0, A_NONE, PM_COCKROACH, NON_PM,
+      0, 6, 1500L, NO_COLOR, TIME_KNIFE),
 
     /*
      *      Grimtooth glows in warning when elves are present, but its
@@ -294,6 +299,12 @@ static NEARDATA struct artifact artilist[] = {
       CHARGE_OBJ, A_NEUTRAL, PM_TOURIST, NON_PM,
       0, 12, 7000L, NO_COLOR, YENDORIAN_EXPRESS_CARD),
 
+    A("The Doorman's Key", SKELETON_KEY,
+      (SPFX_NOGEN | SPFX_RESTR | SPFX_INTEL),
+      (SPFX_TCTRL), 0, NO_ATTK, NO_DFNS, NO_CARY,
+      CREATE_PORTAL, A_LAWFUL, PM_COCKROACH, NON_PM,
+      0, 12, 4000L, NO_COLOR, DOORMAN_KEY),
+
     A("The Orb of Fate", CRYSTAL_BALL,
       (SPFX_NOGEN | SPFX_RESTR | SPFX_INTEL | SPFX_LUCK),
       (SPFX_WARN | SPFX_HSPDAM | SPFX_HPHDAM), 0, NO_ATTK, NO_DFNS, NO_CARY,
@@ -305,6 +316,7 @@ static NEARDATA struct artifact artilist[] = {
       NO_ATTK, DFNS(AD_MAGM), NO_CARY, CREATE_PORTAL, A_NEUTRAL, PM_WIZARD,
       NON_PM,
       0, 12, 4000L, NO_COLOR, EYE_OF_THE_AETHIOPICA),
+
 
 #if !defined(ARTI_ENUM) && !defined(DUMP_ARTI_ENUM)
     /*

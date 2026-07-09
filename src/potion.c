@@ -7,6 +7,7 @@
 
 staticfn long itimeout(long);
 staticfn long itimeout_incr(long, int);
+staticfn void hallu_change(void);
 staticfn void ghost_from_bottle(void);
 staticfn int drink_ok(struct obj *);
 staticfn void peffect_restore_ability(struct obj *);
@@ -412,25 +413,7 @@ make_hallucinated(
     }
 
     if (changed) {
-        /* in case we're mimicking an orange (hallucinatory form
-           of mimicking gold) update the mimicking's-over message */
-        if (!Hallucination)
-            eatmupdate();
-
-        if (u.uswallow) {
-            swallowed(0); /* redraw swallow display */
-        } else {
-            /* The see_* routines should be called *before* the pline. */
-            see_monsters();
-            see_objects();
-            see_traps();
-        }
-
-        /* for perm_inv and anything similar
-        (eg. Qt windowport's equipped items display) */
-        update_inventory();
-
-        disp.botl = TRUE;
+        hallu_change();
         if (talk)
             pline(message, verb);
     }
@@ -438,6 +421,30 @@ make_hallucinated(
 }
 
 RESTORE_WARNING_FORMAT_NONLITERAL
+
+void
+hallu_change(void)
+{
+    /* in case we're mimicking an orange (hallucinatory form
+       of mimicking gold) update the mimicking's-over message */
+    if (!Hallucination)
+        eatmupdate();
+
+    if (u.uswallow) {
+        swallowed(0); /* redraw swallow display */
+    } else {
+        /* The see_* routines should be called *before* the pline. */
+        see_monsters();
+        see_objects();
+        see_traps();
+    }
+
+    /* for perm_inv and anything similar
+    (eg. Qt windowport's equipped items display) */
+    update_inventory();
+
+    disp.botl = TRUE;
+}
 
 void
 make_deaf(long xtime, boolean talk)
